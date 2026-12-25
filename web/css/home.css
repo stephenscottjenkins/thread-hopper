@@ -45,3 +45,8 @@ footer { padding-block: 2rem 2.6rem; font-size: .95rem; } footer p { max-width: 
 .parts { margin-top: .8rem; padding-left: 1.2em; }
 .parts li + li { margin-top: .4rem; }
 .note + .steps { margin-top: 3rem; }
+main > section.source { background: var(--signal); color: #fff; }
+.source .columns { margin-top: 2.4rem; }
+.source .button { background: #fff; color: var(--ink); }
+.source .button:hover { background: var(--lit); }
+.source :focus-visible { outline-color: #fff; }
