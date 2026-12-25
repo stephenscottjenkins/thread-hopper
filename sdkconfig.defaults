@@ -1,0 +1,70 @@
+# sdkconfig.defaults is the source of truth. sdkconfig is generated from it (git-ignored).
+# After editing this file: `idf.py fullclean` or delete sdkconfig, then build.
+
+CONFIG_IDF_TARGET="esp32c6"
+
+#
+# Flash / partitions (XIAO ESP32-C6 has 4 MB; layout fits 2 MB boards too)
+#
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+CONFIG_PARTITION_TABLE_MD5=y
+
+#
+# Console on the USB-Serial/JTAG port (the /dev/cu.usbmodem* device)
+#
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+#
+# mbedTLS (Thread MLE / commissioning)
+#
+CONFIG_MBEDTLS_CMAC_C=y
+CONFIG_MBEDTLS_SSL_PROTO_DTLS=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_ECJPAKE=y
+CONFIG_MBEDTLS_ECJPAKE_C=y
+
+#
+# OpenThread: Full Thread Device, router-eligible, native radio, CLI on the esp_console
+#
+CONFIG_OPENTHREAD_ENABLED=y
+CONFIG_OPENTHREAD_FTD=y
+CONFIG_OPENTHREAD_RADIO_NATIVE=y
+CONFIG_OPENTHREAD_BORDER_ROUTER=n
+CONFIG_OPENTHREAD_DNS64_CLIENT=y
+CONFIG_OPENTHREAD_TASK_SIZE=10240
+CONFIG_OPENTHREAD_CONSOLE_ENABLE=n
+CONFIG_OPENTHREAD_CLI=y
+CONFIG_OPENTHREAD_CLI_ESP_EXTENSION=y
+CONFIG_OPENTHREAD_NETWORK_AUTO_START=n
+# Room for a houseful of battery devices, and to hold messages for them while they sleep.
+# Keep IEEE802154_PENDING_TABLE_SIZE at or above the number of children.
+CONFIG_OPENTHREAD_MLE_MAX_CHILDREN=20
+CONFIG_IEEE802154_PENDING_TABLE_SIZE=20
+CONFIG_OPENTHREAD_NUM_MESSAGE_BUFFERS=128
+
+# Nothing else uses the radio (no Wi-Fi/BLE), so software coexistence is off. This also
+# lets the radio keep its receiver on when idle, which a router needs.
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=n
+
+#
+# lwIP
+#
+CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=4096
+CONFIG_LWIP_IPV6_NUM_ADDRESSES=8
+CONFIG_LWIP_MULTICAST_PING=y
+CONFIG_LWIP_HOOK_IP6_SELECT_SRC_ADDR_CUSTOM=y
+
+#
+# Reliability: recover from hangs and keep evidence of crashes
+#
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y

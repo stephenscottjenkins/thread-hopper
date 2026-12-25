@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Ask Thread Router Repeaters for their health report over the network.
+
+Usage:
+  tools/repeater-health                         find every repeater and show each report
+  tools/repeater-health thread-repeater-9ee8    ask one repeater (".local" is added)
+  tools/repeater-health fdec:...:b9b3           ask one repeater by IPv6 address
+
+The request goes from this computer over Wi-Fi/Ethernet to the Thread border router
+(Apple TV / HomePod), then over Thread to the repeater. Nothing is changed on the repeater.
+Only the Python standard library is used; finding repeaters uses macOS `dns-sd`.
+"""
+import argparse
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+
+SERVICE = "_repeater-health._udp"
+DEFAULT_PORT = 4747
+
+
+def find_repeaters(seconds):
+    """Return instance names advertised as _repeater-health._udp (via the border router)."""
+    if shutil.which("dns-sd") is None:
+        return []
+    proc = subprocess.Popen(["dns-sd", "-B", SERVICE, "local."], stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, text=True)
+    try:
+        out, _ = proc.communicate(timeout=seconds)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+        out, _ = proc.communicate()
+    names = []
+    for line in out.splitlines():
+        # "23:15:03.526  Add   2  15 local.   _repeater-health._udp.   thread-repeater-9ee8"
+        m = re.search(r"\sAdd\s.*" + re.escape(SERVICE) + r"\.\s+(.+)$", line)
+        if m and m.group(1).strip() not in names:
+            names.append(m.group(1).strip())
+    return names
+
+
+def resolve(target):
+    host = target
+    if ":" not in host and not host.endswith(".local") and "." not in host:
+        host += ".local"
+    infos = socket.getaddrinfo(host, None, socket.AF_INET6, socket.SOCK_DGRAM)
+    return host, infos[0][4][0]
+
+
+def ask(addr, port, timeout):
+    """Send "health" and collect the reply (it may arrive in several packets)."""
+    with socket.socket(socket.AF_INET6, socket.SOCK_DGRAM) as sock:
+        for attempt in range(2):
+            sock.sendto(b"health\n", (addr, port))
+            parts = []
+            deadline = time.monotonic() + timeout
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    break
+                sock.settimeout(remaining if not parts else min(remaining, 0.8))
+                try:
+                    data, _ = sock.recvfrom(4096)
+                except socket.timeout:
+                    break
+                parts.append(data.decode("utf-8", "replace"))
+                if parts[-1].rstrip().endswith("=" * 37):
+                    break   # last line of the report
+            if parts:
+                return "".join(parts)
+            time.sleep(0.6)   # the repeater answers at most twice a second
+    return None
+
+
+CHILD_ROW = re.compile(r"^(0x[0-9a-f]{4})\s+(child(?:\(sleepy\))?)\s+(-?\d+)\s+(-?\d+)\s+\d+\s+(\d+)s", re.M)
+
+
+def watch(host, addr, port, timeout, interval):
+    """Refresh the child list so a device can be found by moving or pressing it."""
+    best = {}
+    try:
+        while True:
+            report = ask(addr, port, timeout)
+            lines = [time.strftime("%H:%M:%S") + f"  {host}  (Ctrl+C to stop)", "",
+                     "Child   Type           Signal now  Avg   Strongest  Last heard"]
+            if report is None:
+                lines.append("no reply")
+            else:
+                for rloc, kind, avg, last, age in CHILD_ROW.findall(report):
+                    last_i = int(last)
+                    best[rloc] = max(best.get(rloc, -128), last_i)
+                    mark = ""
+                    if last_i >= -60:
+                        mark = "  <-- close to the repeater"
+                    elif int(age) == 0:
+                        mark = "  <-- just spoke"
+                    lines.append(f"{rloc}  {kind:<14} {last_i:>4} dBm   {int(avg):>4}  {best[rloc]:>4} dBm   "
+                                 f"{age:>3}s ago{mark}")
+                if len(lines) == 3:
+                    lines.append("no children")
+            print("\033[2J\033[H" + "\n".join(lines), flush=True)
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        print()
+        return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Show the health report of Thread Router Repeaters.")
+    ap.add_argument("target", nargs="*", help="repeater name (thread-repeater-xxxx) or IPv6 address")
+    ap.add_argument("-p", "--port", type=int, default=DEFAULT_PORT, help="UDP port (default %(default)s)")
+    ap.add_argument("-t", "--timeout", type=float, default=4.0, help="seconds to wait for a reply")
+    ap.add_argument("-w", "--watch", action="store_true",
+                    help="live child list: carry or press a device to see which child it is")
+    args = ap.parse_args()
+
+    targets = args.target
+    if not targets:
+        targets = find_repeaters(3.0)
+        if not targets:
+            print("No repeaters found. Check that this computer is on the same network as the Apple TV,\n"
+                  "or pass the repeater's name or IPv6 address (shown by `health` on the repeater).",
+                  file=sys.stderr)
+            return 2
+
+    status = 0
+    for target in targets:
+        try:
+            host, addr = resolve(target)
+        except OSError as e:
+            print(f"{target}: cannot resolve ({e})", file=sys.stderr)
+            status = 1
+            continue
+        if args.watch:
+            return watch(host, addr, args.port, args.timeout, 1.0)
+        report = ask(addr, args.port, args.timeout)
+        if report is None:
+            print(f"{host} [{addr}]: no reply. It may be off, out of range, or rebooting.", file=sys.stderr)
+            status = 1
+            continue
+        print(f"--- {host} [{addr}] ---")
+        print(report.rstrip())
+        print()
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

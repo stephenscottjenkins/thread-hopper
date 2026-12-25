@@ -1,0 +1,1 @@
+{ "name": "thread-router-plus-web", "private": true, "type": "module", "scripts": { "test": "node --test --experimental-test-module-mocks" } }

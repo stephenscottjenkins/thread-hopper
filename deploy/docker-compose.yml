@@ -1,0 +1,29 @@
+# thread.craftclarity.com: the homepage and web flasher, as static files behind the host's Traefik.
+# Traefik owns ports 80/443 and the certificate. Don't publish a port here.
+services:
+  thread-router-web:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    container_name: thread-router-web
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 64m
+    tmpfs: ["/tmp"]
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [traefik]
+    labels:
+      # Only turn this on once DNS points here, or Let's Encrypt validation fails.
+      - traefik.enable=${ROUTE_ENABLED:-false}
+      - traefik.docker.network=traefik
+      - traefik.http.routers.threadrouter.rule=Host(`thread.craftclarity.com`)
+      - traefik.http.routers.threadrouter.entrypoints=https
+      - traefik.http.routers.threadrouter.tls=true
+      - traefik.http.routers.threadrouter.tls.certresolver=letsencrypt
+      - traefik.http.routers.threadrouter.middlewares=gzip@file
+      - traefik.http.services.threadrouter.loadbalancer.server.port=8080
+networks:
+  traefik:
+    external: true

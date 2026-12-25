@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Thread Router Plus: a DIY Thread repeater</title>
+<meta name="description" content="Turn a XIAO ESP32-C6 into a Thread repeater for your Apple TV or HomePod network, from your browser.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="module" src="js/home.js"></script>
+</head>
+<body>
+<header class="bar wrap">
+  <a class="brand" href="./"><span class="dot"></span>Thread Router Plus</a>
+  <nav><a href="#thread">What’s Thread?</a><a href="#how">How it works</a><a href="#case">The case</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Thread that reaches the far room.</h1>
+      <p class="lede">Some smart home gadgets sit too far from your Apple TV or HomePod. This free firmware turns a thumb-sized ESP32-C6 board into a repeater that closes the gap.</p>
+      <p class="actions"><a class="button" href="flash.html">Flash a board</a><a class="quiet" href="flash.html?demo">Try it without a board</a></p>
+    </div>
+    <figure class="house" data-on="true">
+      <svg viewBox="0 0 600 540" role="img" aria-label="A two-storey house. An Apple TV downstairs reaches a repeater on the upstairs ceiling, which reaches three gadgets.">
+        <path class="walls" d="M60 218 300 40l240 178v292H60z"/>
+        <path class="line" d="M60 362h480"/>
+        <path class="link main" d="M188 426C250 372 222 262 298 170"/>
+        <path class="link far" d="M318 168 150 282"/><path class="link far" d="M322 176 316 292"/><path class="link far" d="M330 166 456 272"/>
+        <g class="hub"><rect x="104" y="432" width="92" height="40" rx="12"/><circle cx="178" cy="452" r="3.5"/></g>
+        <path class="line" d="M84 474h132M100 474v36M200 474v36"/>
+        <text x="228" y="460">Apple TV</text>
+        <g class="gadget"><circle cx="138" cy="300" r="25"/><circle class="inner" cx="138" cy="300" r="10"/></g>
+        <g class="gadget"><rect x="291" y="294" width="50" height="50" rx="14"/><path class="inner" d="M303 326a13 13 0 0 1 26 0z"/></g>
+        <g class="gadget"><rect x="444" y="272" width="22" height="58" rx="7"/><rect x="470" y="282" width="11" height="38" rx="5"/></g>
+        <g class="repeater"><path class="line" d="M344 118V82"/><rect x="262" y="118" width="96" height="48" rx="10"/><rect class="usb" x="252" y="131" width="16" height="22" rx="4"/><circle id="hero-led" class="led" cx="332" cy="142" r="11"/></g>
+      </svg>
+      <figcaption><button type="button" id="plug" class="chip">Unplug the repeater</button><span id="plug-note" role="status">Three gadgets connected, so the light blinks three times.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="thread" class="wrap block">
+  <h2>What’s Thread?</h2>
+  <div class="columns">
+    <p>Thread is a <strong>low-power wireless network for small gadgets</strong>: buttons, sensors, locks, bulbs. It uses far less battery than Wi-Fi, and it’s one of the ways Matter and HomeKit devices connect.</p>
+    <p>A <strong>border router</strong> links it to your Wi-Fi. If you have a HomePod mini, a newer HomePod, or an Apple TV 4K with Thread, you already own one.</p>
+    <p>Thread is a <strong>mesh</strong>: devices can pass messages along for each other. But battery gadgets never do. They only talk to one nearby device, and save their energy.</p>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap block">
+    <h2>If everything runs on batteries, nothing is repeating.</h2>
+    <div class="two">
+      <div>
+        <h3>You’d want one if</h3>
+        <ul>
+          <li>A button or sensor is slow, or says “No Response”</li>
+          <li>The trouble is upstairs, in the garage, or far from the Apple TV</li>
+          <li>Most of your Thread gadgets use batteries</li>
+        </ul>
+      </div>
+      <div>
+        <h3>You can skip it if</h3>
+        <ul>
+          <li>Everything already responds quickly</li>
+          <li>You have plugged-in Thread devices spread around, since many of those already repeat</li>
+          <li>Your gadgets use Wi-Fi, Bluetooth or Zigbee, which this can’t help</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="wrap block">
+  <h2>How it works</h2>
+  <div class="columns">
+    <div><h3>It joins</h3><p>The board joins the Thread network you already have, using that network’s own credentials.</p></div>
+    <div><h3>It relays</h3><p>Far gadgets talk to the board. It passes their messages to your Apple TV, and the replies back.</p></div>
+    <div><h3>It stays out of the way</h3><p>No account, no cloud and no app. It won’t appear in the Home app, and it can’t read what your gadgets say to Apple Home.</p></div>
+  </div>
+  <p class="note"><strong>It looks after itself.</strong> If it loses your network it keeps searching, and restarts itself if it stays stuck. One board can serve up to 20 gadgets.</p>
+  <p class="note">Gadgets choose their own connection, so they can take hours or days to move over. Restarting one makes it choose again.</p>
+</section>
+
+<section class="lights">
+  <div class="wrap block light-grid">
+    <div class="lamp"><span id="lamp" class="bulb"></span></div>
+    <div>
+      <h2>One light tells you everything.</h2>
+      <p id="lamp-text" class="lede" role="status"></p>
+      <div id="lamp-choices" class="chips" role="group" aria-label="Show a light pattern"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Make one</h2>
+  <ol class="steps">
+    <li><h3>Get your network’s details</h3><p>One string of text from your own Thread network. We show you where to find it. It goes straight to your board and is never uploaded.</p></li>
+    <li><h3>Flash the board</h3><p>Plug it into a Mac, Windows or Linux computer, open this site in Chrome or Edge, and click once.</p></li>
+    <li><h3>Put it halfway</h3><p>Between the Apple TV and the gadgets that struggle, and away from metal. The light tells you if the spot is good.</p></li>
+  </ol>
+  <p><a class="button" href="flash.html">Flash a board</a></p>
+</section>
+
+<section id="case" class="case">
+  <div class="wrap block two">
+    <div>
+      <h2>The case</h2>
+      <p>A 3D-printable case that holds everything, so it plugs into the wall as one piece. We’re still designing it. The STL file will be here when it’s ready.</p>
+      <p><span class="soon">STL coming soon</span></p>
+    </div>
+    <div>
+      <h3>What goes inside</h3>
+      <ul class="parts">
+        <li><strong>Seeed Studio XIAO ESP32-C6</strong></li>
+        <li><strong>2.4 GHz antenna</strong></li>
+        <li><strong>Antenna cable</strong> with a U.FL plug, to fit the board</li>
+        <li><strong>Small USB charging cube</strong>, safety-certified (UL, ETL or your country’s mark)</li>
+      </ul>
+      <p class="note">The case is optional. So is the antenna, though in our test it picked up a signal at least ten times stronger than the one built into the board.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>A hobby project, built for the XIAO ESP32-C6 and tested on one home’s Apple TV network. Not affiliated with Apple, Seeed Studio, Espressif or the Thread Group.</p>
+</footer>
+</body>
+</html>

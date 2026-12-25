@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'self' is a promise: the browser blocks this page from sending your network details to any other site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Flash a board: Thread Router Plus</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/flash.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="bar wrap"><a class="brand" href="./"><span class="dot"></span>Thread Router Plus</a><button type="button" class="quiet" id="check">Check a board I already set up</button></div></header>
+<main class="wrap narrow">
+  <h1>Flash a board</h1>
+  <p id="demo-banner" class="banner" hidden>This is a demo with a pretend board. Nothing is flashed.</p>
+  <p id="unsupported" class="banner warn" hidden>This browser can’t talk to USB boards. Open this page in <strong>Chrome or Edge on a Mac, Windows or Linux computer</strong>. You can still check your network details here.</p>
+
+  <section class="step" id="s1" data-state="now" aria-labelledby="h1a">
+    <div class="head"><h2 id="h1a">Your Thread network</h2><p class="summary"></p><button type="button" class="quiet change">Change</button></div>
+    <div class="body">
+      <p>To join your Thread network, the repeater needs its <strong>active dataset</strong>: one long string of numbers and letters. It’s like the name and password for your Wi-Fi.</p>
+      <div class="trust">
+        <h3>It stays between you and your board</h3>
+        <dl>
+          <div><dt>Why we need it</dt><dd>Thread networks are locked. Without the key inside this string, your network won’t let the repeater in.</dd></div>
+          <div><dt>What we do with it</dt><dd>This page checks it for mistakes, shows you the network’s name, and copies it to your board over the USB cable. Then it clears it from the page.</dd></div>
+          <div><dt>What we never do</dt><dd>We never upload, save or see it. There’s no account and no tracking, and your browser blocks this page from contacting any other site.</dd></div>
+          <div><dt>Where it ends up</dt><dd>On your board, so it can rejoin after a power cut. Someone holding the board could copy it off, so <a href="#erase-box" id="to-erase">erase the board</a> before you give it away.</dd></div>
+        </dl>
+        <p><strong>Don’t take our word for it.</strong> Turn off your internet before you paste. Everything here still works. <span id="offline" role="status"></span></p>
+      </div>
+      <p><strong>Where can you get it?</strong></p>
+      <div class="chips" role="group" aria-label="What you have">
+        <button type="button" class="chip" data-source="ha" aria-pressed="true">Home Assistant</button>
+        <button type="button" class="chip" data-source="otbr" aria-pressed="false">My own border router</button>
+        <button type="button" class="chip" data-source="apple" aria-pressed="false">Just an Apple TV or HomePod</button>
+      </div>
+      <div class="guide" id="g-ha">
+        <p>You’ll need the Home Assistant app on an iPhone that uses the same Apple Home.</p>
+        <ol>
+          <li>In the iPhone app, open <b>Settings</b>, then <b>Devices &amp; services</b>, then <b>Thread</b>.</li>
+          <li>Choose <b>Send credentials to Home Assistant</b> and allow it. Some versions word this differently.</li>
+          <li>Find your Apple network, usually named <b>MyHome</b> and some digits, and tap its <b>ⓘ</b> icon.</li>
+          <li>Copy everything after <b>Active dataset TLVs</b>.</li>
+        </ol>
+        <!-- Screenshots go here: add them to web/img/ as ha-1.png, ha-2.png, … -->
+      </div>
+      <div class="guide" id="g-otbr" hidden>
+        <p>On an OpenThread border router that’s on this network, run:</p>
+        <pre>sudo ot-ctl dataset active -x</pre>
+        <p>Copy the long line it prints.</p>
+      </div>
+      <div class="guide" id="g-apple" hidden>
+        <p>Apple doesn’t show this string on any screen we’ve found. A small Mac app that fetches it in one click is planned.</p>
+        <p>Until then, you need Home Assistant and its iPhone app, which can ask Apple for it.</p>
+      </div>
+      <label for="dataset">Paste it here</label>
+      <textarea id="dataset" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="0e08…" aria-describedby="result private"></textarea>
+      <div id="result" class="result" role="status"></div>
+      <p id="private" class="small">Only share this string with devices you trust. Anyone nearby who has it could join your Thread network.</p>
+      <p class="actions"><button type="button" class="button" id="use" disabled>Use this network</button><button type="button" class="quiet" id="keep">Just updating? Keep the board’s network</button></p>
+    </div>
+  </section>
+
+  <section class="step" id="s2" data-state="todo" aria-labelledby="h2a">
+    <div class="head"><h2 id="h2a">Your antenna</h2><p class="summary"></p><button type="button" class="quiet change">Change</button></div>
+    <div class="body">
+      <p>Is an antenna plugged into the tiny round socket on the board?</p>
+      <div class="choices">
+        <button type="button" data-antenna="external"><b>Yes, it’s plugged in</b><span>Longest range.</span></button>
+        <button type="button" data-antenna="internal"><b>No, just the board</b><span>Uses the built-in antenna, with less range.</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="s3" data-state="todo" aria-labelledby="h3a">
+    <div class="head"><h2 id="h3a">Flash it</h2><p class="summary"></p></div>
+    <div class="body">
+      <p id="flash-note"></p>
+      <p>Plug the board in with a USB-C cable that carries data, then choose <b>USB JTAG/serial debug unit</b> when your browser asks.</p>
+      <div id="progress" hidden><p id="progress-text" role="status"></p><progress id="bar" max="1" value="0" aria-labelledby="progress-text"></progress></div>
+      <div id="flash-error" class="result bad" role="alert"></div>
+      <p class="actions"><button type="button" class="button" id="flash">Connect and flash</button></p>
+      <details><summary>The board isn’t in the list</summary><p>Try another cable first, since many only charge. If that doesn’t help, unplug the board, hold its <b>B</b> (boot) button while plugging it back in, then let go. On Linux, your user may need access to serial ports.</p></details>
+    </div>
+  </section>
+
+  <section class="step" id="s4" data-state="todo" aria-labelledby="h4a">
+    <div class="head"><h2 id="h4a">Watch it join</h2><p class="summary"></p></div>
+    <div class="body">
+      <div class="live"><div class="lamp"><span id="lamp" class="bulb"></span></div><div role="status"><h3 id="live-title">Waiting for the board</h3><p id="live-text"></p></div></div>
+      <dl id="stats" hidden></dl>
+      <p id="next" class="banner good" hidden>You can unplug it now and put it where you need it. Aim for halfway, away from metal, on a certified USB charger. If it ever loses your network, it reconnects by itself. The light shows the same thing as the one above.</p>
+      <p class="actions"><button type="button" class="button second" id="again" hidden>Flash another board</button></p>
+    </div>
+  </section>
+
+  <details id="erase-box"><summary>Erase a board</summary>
+    <p>This wipes everything on the board: your network’s details, its settings and the firmware. Do it before you sell, lend or give the board away. It can’t be undone, but you can flash the board again any time.</p>
+    <p id="erase-status" class="result" role="status"></p>
+    <p class="actions"><button type="button" class="button danger" id="erase">Choose a board and erase it</button></p>
+  </details>
+
+  <details id="log-box"><summary>Technical log</summary><pre id="log" tabindex="0"></pre></details>
+</main>
+</body>
+</html>

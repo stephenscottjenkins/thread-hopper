@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Publish web/ to https://thread.craftclarity.com (host "rack"). Safe to re-run.
+#   tools/deploy-web            test, scan, upload, switch the route on, check the live site
+#   tools/deploy-web --no-route the same, but leave the public route off (before DNS exists)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+HOST=rack DIR=/opt/thread-router-web URL=https://thread.craftclarity.com
+# Go straight to the server, so a stale DNS answer on this network can't fail the check.
+LIVE=(--resolve thread.craftclarity.com:443:107.172.168.103)
+ROUTE=true
+case "${1:-}" in "") ;; --no-route) ROUTE=false ;; *) echo "unknown option: $1" >&2; exit 2 ;; esac
+
+if [ -n "$(git status --porcelain -- web)" ]; then
+  echo "Commit web/ first, so what is live is always in git." >&2; exit 1
+fi
+(cd web && npm test --silent >/dev/null) || { echo "Tests failed. Nothing was deployed." >&2; exit 1; }
+
+STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
+# Only these are public. Tests, notes and package.json stay home.
+cp web/index.html web/flash.html web/icon.svg "$STAGE/"
+cp -R web/css web/js web/fonts web/vendor web/firmware "$STAGE/"
+mkdir "$STAGE/case"; find web/case -name '*.stl' -exec cp {} "$STAGE/case/" \;
+find "$STAGE" -name '.DS_Store' -delete
+chmod -R u=rwX,go=rX "$STAGE"
+python3 tools/check-public.py "$STAGE"
+
+ssh "$HOST" "test -w $DIR" || { echo "On $HOST, first: sudo install -d -o \$USER -g \$USER $DIR" >&2; exit 1; }
+rsync -rlptc --delete "$STAGE/" "$HOST:$DIR/site/"
+rsync -tc deploy/docker-compose.yml deploy/default.conf "$HOST:$DIR/"
+ssh "$HOST" "cd $DIR && echo ROUTE_ENABLED=$ROUTE > .env && docker compose up -d --quiet-pull 2>&1 | tail -2 \
+  && docker compose exec -T thread-router-web nginx -t 2>&1 | tail -1 && docker compose restart 2>&1 | tail -1"
+[ "$ROUTE" = true ] || { echo "Uploaded. The public route is off."; exit 0; }
+
+for _ in $(seq 1 30); do curl "${LIVE[@]}" -fsS -o /dev/null --max-time 5 "$URL/" 2>/dev/null && break; sleep 2; done
+bad=0
+while IFS= read -r f; do
+  # Three tries, so one dropped connection isn't reported as a bad file.
+  for try in 1 2 3; do
+    curl "${LIVE[@]}" -fsS --max-time 30 "$URL/$f" | cmp -s - "$STAGE/$f" && continue 2; sleep 2
+  done
+  echo "NOT MATCHING: $f"; bad=1
+done < <(cd "$STAGE" && find . -type f | sed 's|^\./||')
+[ $bad = 0 ] && echo "Live at $URL, and every file matches." || exit 1

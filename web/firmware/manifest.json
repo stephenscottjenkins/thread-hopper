@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "chip": "ESP32-C6",
+  "flashMode": "dio",
+  "flashFreq": "80m",
+  "flashSize": "2MB",
+  "parts": [
+    {
+      "path": "bootloader.bin",
+      "offset": 0,
+      "size": 21600,
+      "sha256": "1c11278252f53660086471c0af12b6f77b5d129d1eb799de6d831309424ca00b"
+    },
+    {
+      "path": "partition-table.bin",
+      "offset": 32768,
+      "size": 3072,
+      "sha256": "f1476b00cf1f6f2f4fdeec32beb251a9201bd31d5275fb7166bc12153a471878"
+    },
+    {
+      "path": "thread_router_repeater.bin",
+      "offset": 65536,
+      "size": 1126496,
+      "sha256": "e97c0a5e8aa88fe5abcd7561989c29bf64fafa760c7b02c99e2add14b308e2ba"
+    }
+  ]
+}

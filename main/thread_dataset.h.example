@@ -1,0 +1,12 @@
+/*
+ * Copy this file to thread_dataset.h and paste your network's active dataset.
+ *
+ * Get the dataset from a border router on the same network, e.g.:
+ *   OpenThread Border Router:   ot-ctl dataset active -x
+ *   Home Assistant:             Settings > Thread > (network) > ⓘ > "Active dataset TLVs"
+ *
+ * thread_dataset.h is git-ignored because the dataset contains the network key.
+ */
+#pragma once
+
+#define THREAD_DATASET_HEX "0e080000000000010000...paste_hex_here..."

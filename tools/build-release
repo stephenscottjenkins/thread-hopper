@@ -1,0 +1,13 @@
+#!/bin/sh
+# Build the public firmware for the web flasher into web/firmware/.
+#
+# Uses its own build folder and sdkconfig, never compiles in main/thread_dataset.h, and refuses
+# to publish if your network's credentials or home folder path appear in any output file.
+#   . ~/esp/esp-idf-v6.1.1/export.sh && tools/build-release
+set -eu
+cd "$(dirname "$0")/.."
+: "${IDF_PATH:?Load ESP-IDF first: . ~/esp/esp-idf-v6.1.1/export.sh}"
+B=build-release
+rm -f "$B/sdkconfig"   # always regenerate from sdkconfig.defaults, or changes there would be missed
+idf.py -B "$B" -D SDKCONFIG="$PWD/$B/sdkconfig" -D REPEATER_RELEASE=1 build
+exec python3 tools/package-release.py "$B" web/firmware

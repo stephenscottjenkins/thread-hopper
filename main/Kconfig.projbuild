@@ -1,0 +1,164 @@
+menu "Thread Router Repeater"
+
+    menu "Board"
+        choice REPEATER_ANTENNA
+            prompt "Antenna"
+            default REPEATER_ANTENNA_EXTERNAL if IDF_TARGET_ESP32C6
+            default REPEATER_ANTENNA_NO_SWITCH
+            help
+                The Seeed XIAO ESP32-C6 has an RF switch between its ceramic antenna and the U.FL
+                connector. The switch is powered by driving RF_SWITCH_EN LOW (GPIO3); ANT_SELECT
+                (GPIO14) picks the U.FL connector when HIGH and the ceramic antenna when LOW.
+
+            config REPEATER_ANTENNA_EXTERNAL
+                bool "External antenna on the U.FL connector (XIAO ESP32-C6)"
+
+            config REPEATER_ANTENNA_INTERNAL
+                bool "Built-in ceramic antenna (XIAO ESP32-C6), transmit power capped"
+                help
+                    Tested on a XIAO ESP32-C6: transmitting at 20 dBm through the ceramic antenna
+                    caused brownout resets, so transmit power is capped (see below). The external
+                    antenna also received about 10 dB more signal in the same spot.
+
+            config REPEATER_ANTENNA_NO_SWITCH
+                bool "Board has no XIAO RF switch (leave the pins alone)"
+        endchoice
+
+        config REPEATER_ANT_SWITCH
+            bool
+            default y if REPEATER_ANTENNA_EXTERNAL || REPEATER_ANTENNA_INTERNAL
+
+        config REPEATER_RF_SWITCH_EN_GPIO
+            int "RF switch enable GPIO (driven LOW)"
+            depends on REPEATER_ANT_SWITCH
+            default 3
+
+        config REPEATER_ANT_SELECT_GPIO
+            int "Antenna select GPIO (HIGH = external, LOW = ceramic)"
+            depends on REPEATER_ANT_SWITCH
+            default 14
+
+        config REPEATER_INTERNAL_ANT_MAX_TX_DBM
+            int "Maximum transmit power on the ceramic antenna (dBm)"
+            depends on REPEATER_ANT_SWITCH
+            range -15 20
+            default 10
+            help
+                Applied when the ceramic antenna is in use, at boot or after `antenna internal`.
+                20 dBm caused brownout resets on a XIAO ESP32-C6 powered from a Mac's USB port;
+                10 dBm was stable.
+
+        config REPEATER_STATUS_LED
+            bool "Show health on a status LED"
+            default y
+            help
+                Blink patterns (see README):
+                  solid on                         = healthy router, no child devices yet
+                  on, 1 blink off per child        = healthy router serving that many children (max 9)
+                  slow 1 Hz blink                  = joining (child upgrading to router)
+                  fast flicker                     = searching for the network
+                  off, 1 flash on                  = weak link to the mesh
+                  off, 2 flashes on                = connected but not repeating (run `health`)
+                  off, 3 flashes on                = split from the home network
+                  off, 4 flashes on                = no network credentials provisioned
+                  off                              = no power / firmware crashed
+
+        config REPEATER_STATUS_LED_GPIO
+            int "Status LED GPIO"
+            depends on REPEATER_STATUS_LED
+            default 15
+
+        config REPEATER_STATUS_LED_ACTIVE_LOW
+            bool "Status LED is active LOW"
+            depends on REPEATER_STATUS_LED
+            default y
+            help
+                The XIAO ESP32-C6 user LED (GPIO15) lights when the pin is driven LOW.
+    endmenu
+
+    menu "Health monitoring"
+        config REPEATER_HEARTBEAT_INTERVAL_S
+            int "Seconds between one-line health log messages"
+            range 5 3600
+            default 60
+
+        config REPEATER_WEAK_RSSI_DBM
+            int "RSSI (dBm) below which the best router link is reported as weak"
+            range -100 -40
+            default -85
+
+        config REPEATER_CHILD_GRACE_S
+            int "Seconds as a child before it is reported as degraded"
+            range 30 3600
+            default 300
+            help
+                A new router attaches as a child first and upgrades after the router selection
+                jitter. Staying a child longer than this usually means the network already has
+                enough routers (the device then acts as a REED and does not repeat).
+                Keep this well above the router selection jitter (Thread menu), or a normal
+                upgrade will be reported as degraded.
+
+        config REPEATER_OT_STALL_RESTART_S
+            int "Restart if the OpenThread task is unresponsive for this many seconds"
+            range 10 600
+            default 30
+    endmenu
+
+    menu "Recovery"
+        config REPEATER_RECOVERY_RESTART_MIN
+            int "Restart after this many minutes cut off from the network (0 = never)"
+            range 0 1440
+            default 30
+            help
+                For when the radio or Thread gets stuck and the repeater can't find the network
+                again. Thread is restarted after a third of this time, and the chip after all of
+                it. If that doesn't help (for example the Apple TV is switched off), the wait
+                doubles each time up to 16 times this value. Working as a child, or in a mesh whose
+                border router is off, does not count as cut off.
+    endmenu
+
+    menu "Remote monitoring"
+        config REPEATER_REMOTE_HEALTH
+            bool "Answer health requests over the network (read-only)"
+            default y
+            help
+                Send the text "health" to this UDP port and the repeater replies with the same
+                report as the `health` console command. Reachable from your home network through
+                the Thread border router (e.g. an Apple TV or HomePod). It accepts no other
+                requests and cannot change anything. Use tools/repeater-health on a Mac.
+
+        config REPEATER_REMOTE_HEALTH_PORT
+            int "UDP port"
+            depends on REPEATER_REMOTE_HEALTH
+            range 1024 65535
+            default 4747
+
+        config REPEATER_REMOTE_NAME
+            bool "Register a network name with the border router (SRP)"
+            depends on REPEATER_REMOTE_HEALTH
+            default y
+            help
+                Registers <prefix>-<last 4 hex digits of the chip's EUI-64>, for example
+                thread-repeater-9ee8, with the Thread network's SRP server, and advertises the
+                health service as _repeater-health._udp. Apple border routers publish these on
+                the home network, so <name>.local works from a Mac even if the address changes.
+
+        config REPEATER_REMOTE_NAME_PREFIX
+            string "Name prefix"
+            depends on REPEATER_REMOTE_NAME
+            default "thread-repeater"
+            help
+                Letters, digits and hyphens only; at most 40 characters.
+    endmenu
+
+    menu "Thread"
+        config REPEATER_ROUTER_SELECTION_JITTER_S
+            int "Router selection jitter (seconds)"
+            range 1 255
+            default 20
+            help
+                Upper bound of the random delay before a router-eligible child asks to become a
+                router. The Thread default is 120 s; a dedicated repeater can upgrade sooner.
+    endmenu
+
+endmenu

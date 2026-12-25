@@ -1,0 +1,10 @@
+build/
+build-release/
+managed_components/
+sdkconfig
+sdkconfig.old
+.DS_Store
+
+# Secrets
+main/thread_dataset.h
+.claude/settings.local.json
