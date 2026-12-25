@@ -15,6 +15,19 @@ Apple TV / HomePod  <-->  this repeater (router)  <-->  sensors, locks, other Th
                           USB serial console (`health`, `ot ...`)
 ```
 
+## What you need
+
+| Part | What to look for |
+|---|---|
+| Board | Seeed Studio XIAO ESP32-C6 |
+| Antenna | 2.4 GHz or dual-band Wi-Fi, **SMA male** |
+| Antenna cable | **SMA female to U.FL** (also sold as IPEX1 or MHF1) |
+| USB-C cable | Any that carries data, not just power, because flashing needs it |
+| USB power block | Safety-certified (UL, ETL or your country's mark) |
+
+There's no soldering. Don't mix SMA with RP-SMA: they screw together but may not connect. Antennas for GPS,
+LoRa or 4G are tuned for other frequencies. The board also has a built-in antenna, but it is much weaker.
+
 ## Is it working?
 
 There are four ways to check. The first two need no cable, so the repeater keeps serving its devices.
