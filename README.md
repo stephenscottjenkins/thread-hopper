@@ -7,6 +7,8 @@ Firmware that turns an ESP32 with an 802.15.4 radio into a **Thread router** tha
 Thread network, such as one formed by an Apple TV or HomePod. It works at the network layer, so it does not
 need to be added to HomeKit or Matter.
 
+**Flash one from your browser: [thread.craftclarity.com](https://thread.craftclarity.com)**
+
 ```
 Apple TV / HomePod  <-->  this repeater (router)  <-->  sensors, locks, other Thread devices
                                   |
@@ -329,3 +331,9 @@ retries fell to under 1%.
 | `web/` | Homepage and web flasher |
 | `deploy/`, `tools/deploy-web`, `tools/check-public.py` | Publish the website, after checking it for private data |
 | `main/Kconfig.projbuild` | Configurable pins and thresholds |
+
+## License
+
+[MIT](LICENSE). Bundled third-party parts keep their own licenses: esptool-js (Apache 2.0,
+`web/vendor/esptool-LICENSE.txt`) and the Onest and Unbounded fonts (OFL 1.1, `web/fonts/`). The built firmware
+also contains ESP-IDF (Apache 2.0) and OpenThread (BSD 3-Clause), among other components of ESP-IDF.
