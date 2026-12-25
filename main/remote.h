@@ -33,6 +33,6 @@ void remote_serve(const char *text, size_t len);
 /** Call every couple of seconds: picks another network name if this one is taken. */
 void remote_poll(void);
 
-/** One-line status for reports ("thread-repeater-9ee8.local, UDP 4747, name registered").
+/** One-line status for reports ("thread-hopper-9ee8.local, UDP 4747, name registered").
  *  Call with the OpenThread lock held. */
 void remote_status(otInstance *ot, char *buf, size_t len);

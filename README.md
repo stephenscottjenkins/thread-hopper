@@ -1,7 +1,7 @@
 | Supported Targets | ESP32-C6 (Seeed XIAO ESP32-C6) | ESP32-H2 / ESP32-C5 (untested) |
 | ----------------- | ------------------------------ | ------------------------------ |
 
-# Thread Router Repeater
+# Thread Hopper
 
 Firmware that turns an ESP32 with an 802.15.4 radio into a **Thread router** that extends an existing
 Thread network, such as one formed by an Apple TV or HomePod. It works at the network layer, so it does not
@@ -72,16 +72,16 @@ children, its radio counters) and sends it back as an ordinary UDP/IPv6 reply. T
 forwards the packets and announces the repeater's name on Wi-Fi; Apple border routers expose no Thread
 diagnostics of their own. So the report covers what this repeater sees, not the whole network.
 
-- Each repeater registers a name, `thread-repeater-<last 4 hex digits of its chip ID>.local` (for example
-  `thread-repeater-9ee8.local`), with the border router. The name keeps working if its address changes.
-  `tools/repeater-health thread-repeater-9ee8` asks one repeater.
+- Each repeater registers a name, `thread-hopper-<last 4 hex digits of its chip ID>.local` (for example
+  `thread-hopper-9ee8.local`), with the border router. The name keeps working if its address changes.
+  `tools/repeater-health thread-hopper-9ee8` asks one repeater.
 - `tools/repeater-health --watch` shows a live list of the devices using the repeater (its children),
   refreshed every second. Carry a device next to the repeater or press its button to see which child it is.
 - The service is **read-only**. It answers only the exact text `health` on UDP port 4747, at most twice a
   second, and ignores everything else. It cannot change, restart or reset the repeater.
 - It needs only `python3`; finding repeaters by name uses macOS's built-in `dns-sd`.
 - The `Remote` line in `health` shows the name and whether it is registered. Port, name prefix, and on/off
-  are in `idf.py menuconfig` > Thread Router Repeater > Remote monitoring.
+  are in `idf.py menuconfig` > Thread Hopper > Remote monitoring.
 - If it says "No repeaters found", check the Mac is on the same network as the Apple TV. If a name stops
   resolving, the border router may have dropped its registration; the repeater re-registers on its own
   (allow a few minutes after a border router restart). After an erase or a network change the border router
@@ -95,16 +95,16 @@ idf.py -p <port> monitor
 See [Finding the port](#finding-the-port). Then type `health`:
 
 ```
-=== Thread Router Repeater health ===
+=== Thread Hopper health ===
 Verdict   : OK: repeating: router linked to 3 router(s) (best -58 dBm), serving 2 child(ren)
-Firmware  : 1.0.0 (ESP-IDF v6.1.1)
+Firmware  : 1.0.1 (ESP-IDF v6.1.1)
 Uptime    : 3h12m   boots: 4   last reset: power-on
 Heap      : 141 KB free, 118 KB lowest since boot
 --- Thread ---
 Role      : router for 3h10m   RLOC16 0x5c00 (router id 23)
 Network   : 'MyHome…'  channel 25  PAN 0xedee  partition 0x1a2b3c4d  leader id 12
 Ext addr  : 1a2b3c4d5e6f7081   (find this in your border router's `router table`)
-Remote    : thread-repeater-9ee8.local, UDP 4747, name registered
+Remote    : thread-hopper-9ee8.local, UDP 4747, name registered
 Routers   : 5 in network, 3 linked to this one
 Children  : 2 / 20
 --- Neighbors (5) ---
@@ -185,7 +185,7 @@ cc -Imain test/recovery_policy_test.c -o /tmp/rpt && /tmp/rpt   # recovery polic
 ### Publishing it
 
 The public address is `https://thread.craftclarity.com`: static files in a read-only nginx container on `rack`
-(`/opt/thread-router-web`), behind that server's Traefik, which provides HTTPS. DNS is at Linode.
+(`/opt/thread-hopper-web`), behind that server's Traefik, which provides HTTPS. DNS is at Linode.
 
 ```bash
 tools/deploy-web              # after committing changes in web/
@@ -220,7 +220,7 @@ python -m serial.tools.list_ports -v    # Espressif shows VID:PID=303A:1001
 `sdkconfig.defaults` is the source of truth. `sdkconfig` is generated from it. After changing defaults,
 delete `sdkconfig` (or run `idf.py fullclean`) and rebuild.
 
-Board pins, antenna, LED, heartbeat interval and thresholds are in `idf.py menuconfig` → **Thread Router Repeater**.
+Board pins, antenna, LED, heartbeat interval and thresholds are in `idf.py menuconfig` → **Thread Hopper**.
 
 After moving to another ESP-IDF version, delete `build/`, `sdkconfig` and `dependencies.lock` before building.
 Otherwise the lock file keeps using parts of the old version.
@@ -231,7 +231,7 @@ does not always pick up new options on its own, and can silently keep stale sett
 ## Antenna
 
 The XIAO ESP32-C6 has an RF switch between its ceramic antenna and the U.FL connector. Choose the antenna in
-menuconfig → Thread Router Repeater → Board → **Antenna**:
+menuconfig → Thread Hopper → Board → **Antenna**:
 
 | Option | What it does |
 |---|---|
@@ -286,7 +286,7 @@ retries fell to under 1%.
 - If it is **cut off** from the network (searching, alone in its own partition, or with no router neighbors),
   it restarts Thread after 10 minutes and the chip after 30. If that doesn't help, for example because the
   Apple TV is off, the wait doubles each time up to 8 hours. This also undoes `ot thread stop` after 10
-  minutes. Change it in menuconfig > Thread Router Repeater > Recovery.
+  minutes. Change it in menuconfig > Thread Hopper > Recovery.
 - When the firmware restarted itself, `health` has a `Restarted :` line saying why.
 - `health` shows the boot count and the last reset reason. A rising boot count, or `CRASH`/`BROWNOUT` there,
   means it is rebooting. `BROWNOUT` usually means a weak USB power supply.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Ask Thread Router Repeaters for their health report over the network.
+"""Ask Thread Hoppers for their health report over the network.
 
 Usage:
   tools/repeater-health                         find every repeater and show each report
-  tools/repeater-health thread-repeater-9ee8    ask one repeater (".local" is added)
+  tools/repeater-health thread-hopper-9ee8    ask one repeater (".local" is added)
   tools/repeater-health fdec:...:b9b3           ask one repeater by IPv6 address
 
 The request goes from this computer over Wi-Fi/Ethernet to the Thread border router
@@ -35,7 +35,7 @@ def find_repeaters(seconds):
         out, _ = proc.communicate()
     names = []
     for line in out.splitlines():
-        # "23:15:03.526  Add   2  15 local.   _repeater-health._udp.   thread-repeater-9ee8"
+        # "23:15:03.526  Add   2  15 local.   _repeater-health._udp.   thread-hopper-9ee8"
         m = re.search(r"\sAdd\s.*" + re.escape(SERVICE) + r"\.\s+(.+)$", line)
         if m and m.group(1).strip() not in names:
             names.append(m.group(1).strip())
@@ -109,8 +109,8 @@ def watch(host, addr, port, timeout, interval):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Show the health report of Thread Router Repeaters.")
-    ap.add_argument("target", nargs="*", help="repeater name (thread-repeater-xxxx) or IPv6 address")
+    ap = argparse.ArgumentParser(description="Show the health report of Thread Hoppers.")
+    ap.add_argument("target", nargs="*", help="repeater name (thread-hopper-xxxx) or IPv6 address")
     ap.add_argument("-p", "--port", type=int, default=DEFAULT_PORT, help="UDP port (default %(default)s)")
     ap.add_argument("-t", "--timeout", type=float, default=4.0, help="seconds to wait for a reply")
     ap.add_argument("-w", "--watch", action="store_true",

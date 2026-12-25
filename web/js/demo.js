@@ -47,10 +47,10 @@ export class DemoFirmware {
       : this.weak ? `DEGRADED: best router link is weak (${rssi} dBm); move closer or check the antenna`
       : `OK: repeating: router linked to 1 router(s) (best ${rssi} dBm), serving ${children} child(ren)`;
     const up = age >= 0 && this.network;
-    return ['=== Thread Router Repeater health ===', `Verdict   : ${verdict}`, 'Firmware  : demo (ESP-IDF v6.1.1)',
+    return ['=== Thread Hopper health ===', `Verdict   : ${verdict}`, 'Firmware  : demo (ESP-IDF v6.1.1)',
       'Uptime    : 1m05s   boots: 1   last reset: USB', `Network   : '${this.network}'  channel 25  PAN 0x1234`,
       `Antenna   : ${this.external ? 'external (U.FL)' : 'internal (ceramic)'}`,
-      'Remote    : thread-repeater-demo.local, UDP 4747, name registered', `Children  : ${up ? children : 0} / 20`,
+      'Remote    : thread-hopper-demo.local, UDP 4747, name registered', `Children  : ${up ? children : 0} / 20`,
       ...(up ? [`0x4c00  router         ${rssi}      ${rssi}      3   5s`] : []),
       ...(up ? Array.from({ length: children }, (_, i) => `0xd00${i + 1}  child(sleepy)  -6${i}      -6${i}      3   ${i}s`) : []),
       '====================================='].join('\n');

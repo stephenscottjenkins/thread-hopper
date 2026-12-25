@@ -80,7 +80,7 @@ test('console: finds a board that came back as a new port, but never guesses bet
 });
 test('recognises its own board', async () => {
   const board = await pickBoard(); await board.erase(io);
-  assert.equal(board.isSame({ remote: 'thread-repeater-9ee8.local' }), true);
-  assert.equal(board.isSame({ remote: 'thread-repeater-1234.local' }), false);
+  assert.equal(board.isSame({ remote: 'thread-hopper-9ee8.local' }), true);
+  assert.equal(board.isSame({ remote: 'thread-hopper-1234.local' }), false);
   assert.equal(board.isSame({ remote: 'off' }), true);
 });

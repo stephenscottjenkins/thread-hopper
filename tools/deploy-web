@@ -4,7 +4,7 @@
 #   tools/deploy-web --no-route the same, but leave the public route off (before DNS exists)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HOST=rack DIR=/opt/thread-router-web URL=https://thread.craftclarity.com
+HOST=rack DIR=/opt/thread-hopper-web URL=https://thread.craftclarity.com
 # Go straight to the server, so a stale DNS answer on this network can't fail the check.
 LIVE=(--resolve thread.craftclarity.com:443:107.172.168.103)
 ROUTE=true
@@ -28,7 +28,7 @@ ssh "$HOST" "test -w $DIR" || { echo "On $HOST, first: sudo install -d -o \$USER
 rsync -rlptc --delete "$STAGE/" "$HOST:$DIR/site/"
 rsync -tc deploy/docker-compose.yml deploy/default.conf "$HOST:$DIR/"
 ssh "$HOST" "cd $DIR && echo ROUTE_ENABLED=$ROUTE > .env && docker compose up -d --quiet-pull 2>&1 | tail -2 \
-  && docker compose exec -T thread-router-web nginx -t 2>&1 | tail -1 && docker compose restart 2>&1 | tail -1"
+  && docker compose exec -T thread-hopper-web nginx -t 2>&1 | tail -1 && docker compose restart 2>&1 | tail -1"
 [ "$ROUTE" = true ] || { echo "Uploaded. The public route is off."; exit 0; }
 
 for _ in $(seq 1 30); do curl "${LIVE[@]}" -fsS -o /dev/null --max-time 5 "$URL/" 2>/dev/null && break; sleep 2; done

@@ -531,7 +531,7 @@ static size_t build_report(char *buf, size_t cap, const snapshot_t *s, const ver
     fmt_duration(in_role, sizeof(in_role), in_role_s);
     const esp_app_desc_t *app = esp_app_get_description();
 
-    tb_printf(t, "=== Thread Router Repeater health ===\n");
+    tb_printf(t, "=== Thread Hopper health ===\n");
     tb_printf(t, "Verdict   : %s: %s\n", state_name(v->state), v->reason);
     tb_printf(t, "Firmware  : %s (ESP-IDF %s)\n", app->version, app->idf_ver);
     tb_printf(t, "OpenThread: %s\n", otGetVersionString());
@@ -637,7 +637,7 @@ static int cmd_antenna(int argc, char **argv)
         return 0;
     }
     if (!board_antenna_switchable()) {
-        printf("Antenna switching is off (menuconfig > Thread Router Repeater > Board)\n");
+        printf("Antenna switching is off (menuconfig > Thread Hopper > Board)\n");
         return 1;
     }
     bool save = argc == 3 && strcmp(argv[2], "save") == 0;

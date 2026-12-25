@@ -1,4 +1,4 @@
-menu "Thread Router Repeater"
+menu "Thread Hopper"
 
     menu "Board"
         choice REPEATER_ANTENNA
@@ -139,14 +139,14 @@ menu "Thread Router Repeater"
             default y
             help
                 Registers <prefix>-<last 4 hex digits of the chip's EUI-64>, for example
-                thread-repeater-9ee8, with the Thread network's SRP server, and advertises the
+                thread-hopper-9ee8, with the Thread network's SRP server, and advertises the
                 health service as _repeater-health._udp. Apple border routers publish these on
                 the home network, so <name>.local works from a Mac even if the address changes.
 
         config REPEATER_REMOTE_NAME_PREFIX
             string "Name prefix"
             depends on REPEATER_REMOTE_NAME
-            default "thread-repeater"
+            default "thread-hopper"
             help
                 Letters, digits and hyphens only; at most 40 characters.
     endmenu

@@ -38,6 +38,8 @@ for _, path in files:
             sys.exit(f"REFUSED: {path.name} contains your {name}. Nothing was published.")
 
 out.mkdir(parents=True, exist_ok=True)
+for old in out.glob("*.bin"):   # a renamed file would otherwise stay public
+    old.unlink()
 parts = []
 for offset, path in files:
     shutil.copyfile(path, out / path.name)

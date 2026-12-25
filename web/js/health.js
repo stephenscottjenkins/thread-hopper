@@ -1,6 +1,6 @@
 // Read the firmware's `health` report (see build_report in main/health.c).
 
-export const REPORT_START = /^=== Thread Router Repeater health ===/;
+export const REPORT_START = /^=== Thread (?:Hopper|Router Repeater) health ===/;   // the second name is firmware 1.0.0 and older
 export const REPORT_END = /^={30,}\s*$/;
 
 export function parseHealth(text) {

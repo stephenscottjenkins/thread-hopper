@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { parseDataset } from '../js/dataset.js';
-import { parseHealth, ledFor } from '../js/health.js';
+import { parseHealth, ledFor, REPORT_START } from '../js/health.js';
 import { steps } from '../js/led.js';
 import { BoardConsole, mask } from '../js/console.js';
 import { DemoFirmware, DEMO_DATASET } from '../js/demo.js';
@@ -39,7 +39,7 @@ Firmware  : 1.0.0 (ESP-IDF v6.1.1)
 Uptime    : 2m05s   boots: 17   last reset: power-on
 Network   : 'Home'  channel 25  PAN 0xedee  partition 0x0f9c98d4  leader id 19
 Antenna   : external (U.FL)
-Remote    : thread-repeater-9ee8.local, UDP 4747, name registered
+Remote    : thread-hopper-9ee8.local, UDP 4747, name registered
 Children  : 1 / 10
 RLOC16  Type          AvgRSSI  LastRSSI  LQI  Age
 0x4c00  router         -88      -90      3   5s
@@ -47,13 +47,13 @@ RLOC16  Type          AvgRSSI  LastRSSI  LQI  Age
 
 test('reads a real report', () => {
   const h = parseHealth(REPORT);
-  assert.deepEqual([h.state, h.network, h.link, h.children, h.uptime, h.remote], ['DEGRADED', 'Home', -88, 1, '2m05s', 'thread-repeater-9ee8.local']);
+  assert.deepEqual([h.state, h.network, h.link, h.children, h.uptime, h.remote], ['DEGRADED', 'Home', -88, 1, '2m05s', 'thread-hopper-9ee8.local']);
   assert.deepEqual(ledFor(h), { pattern: 'problem', count: 1 });
 });
 
 test('the reasons ledFor looks for still exist in the firmware', () => {
   const c = readFileSync(new URL('../../main/health.c', import.meta.url), 'utf8');
-  for (const text of ['link is weak', 'one-router partition', 'no border router', '=== Thread Router Repeater health ===']) assert.ok(c.includes(text), text);
+  for (const text of ['link is weak', 'one-router partition', 'no border router', '=== Thread Hopper health ===']) assert.ok(c.includes(text), text);
 });
 
 test('LED blinks once per child', () => {
@@ -82,4 +82,9 @@ test('published firmware matches its manifest', () => {
     const b = readFileSync(new URL(`../firmware/${p.path}`, import.meta.url));
     assert.equal(createHash('sha256').update(b).digest('hex'), p.sha256);
   }
+});
+
+test('reports from boards with the old name are still recognized', () => {
+  for (const name of ['Thread Hopper', 'Thread Router Repeater']) assert.match(`=== ${name} health ===`, REPORT_START);
+  assert.doesNotMatch('=== Something else health ===', REPORT_START);
 });

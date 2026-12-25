@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: CC0-1.0
  *
- * Thread Router Repeater
+ * Thread Hopper
  *
  * Joins an existing Thread network (e.g. one formed by an Apple TV / HomePod) as a
  * router-eligible Full Thread Device to extend mesh coverage. Health is reported on the
@@ -77,7 +77,7 @@ void app_main(void)
 
     const esp_app_desc_t *app = esp_app_get_description();
     esp_reset_reason_t reset = esp_reset_reason();
-    ESP_LOGI(TAG, "Thread Router Repeater %s (ESP-IDF %s), boot #%" PRIu32, app->version, app->idf_ver, boots);
+    ESP_LOGI(TAG, "Thread Hopper %s (ESP-IDF %s), boot #%" PRIu32, app->version, app->idf_ver, boots);
     if (reset == ESP_RST_PANIC || reset == ESP_RST_TASK_WDT || reset == ESP_RST_INT_WDT || reset == ESP_RST_WDT ||
         reset == ESP_RST_CPU_LOCKUP) {
         ESP_LOGE(TAG, "Previous run crashed (reset reason %d). Run `idf.py coredump-info` for details.",

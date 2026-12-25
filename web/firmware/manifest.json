@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "chip": "ESP32-C6",
   "flashMode": "dio",
   "flashFreq": "80m",
@@ -18,10 +18,10 @@
       "sha256": "f1476b00cf1f6f2f4fdeec32beb251a9201bd31d5275fb7166bc12153a471878"
     },
     {
-      "path": "thread_router_repeater.bin",
+      "path": "thread_hopper.bin",
       "offset": 65536,
-      "size": 1126496,
-      "sha256": "e97c0a5e8aa88fe5abcd7561989c29bf64fafa760c7b02c99e2add14b308e2ba"
+      "size": 1126480,
+      "sha256": "91e017a93a306bcb9604dd25a3381d13357e39c3c37635deec4a7da2cab35ab2"
     }
   ]
 }
