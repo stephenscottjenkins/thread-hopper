@@ -3,6 +3,7 @@ build-release/
 managed_components/
 sdkconfig
 sdkconfig.old
+dependencies.lock
 .DS_Store
 
 # Secrets

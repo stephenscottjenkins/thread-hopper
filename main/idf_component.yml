@@ -3,6 +3,12 @@ dependencies:
   idf:
     version: ">=6.1.0"
   espressif/esp_ot_cli_extension:
-    version: "~2.0.0"
+    version: "==2.0.3"
+  # Used by ot_examples_common. Pinned here because dependencies.lock is not tracked: it records
+  # ESP-IDF as a path relative to this folder, which breaks the build for other folder layouts.
+  espressif/iperf:
+    version: "==1.0.5"
+  espressif/iperf-cmd:
+    version: "==1.0.5"
   ot_examples_common:
     path: ${IDF_PATH}/examples/openthread/ot_common_components/ot_examples_common

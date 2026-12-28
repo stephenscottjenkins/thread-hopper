@@ -28,6 +28,13 @@ Apple TV / HomePod  <-->  this repeater (router)  <-->  sensors, locks, other Th
 There's no soldering. Don't mix SMA with RP-SMA: they screw together but may not connect. Antennas for GPS,
 LoRa or 4G are tuned for other frequencies. The board also has a built-in antenna, but it is much weaker.
 
+### Optional case
+
+There are two 3D-printable cases, one for a wall outlet and one for a lamp socket. The
+[cases page](https://thread.craftclarity.com/cases.html) has exploded views, assembly steps and a linked parts list
+for each. In a case, a small USB-A to USB-C adapter replaces the cable, and the charger has to be Apple's 5 W cube.
+The designs haven't been test printed yet, so the STL files aren't available.
+
 ## Is it working?
 
 There are four ways to check. The first two need no cable, so the repeater keeps serving its devices.
@@ -163,12 +170,13 @@ provision commit
 
 ## Web flasher
 
-[web/](web/) is a static website: a homepage, and an app that flashes a XIAO ESP32-C6, sends it the network
-details over USB and shows it joining. It needs Chrome or Edge on Mac, Windows or Linux.
+[web/](web/) is a static website: a homepage, a page about the cases (`cases.html`), and an app that flashes a XIAO
+ESP32-C6, sends it the network details over USB and shows it joining. The flasher needs Chrome or Edge on Mac,
+Windows or Linux.
 
 ```bash
 cd web && python3 -m http.server 8765 --bind 127.0.0.1   # then open http://127.0.0.1:8765
-cd web && npm test                                       # dataset checker, console protocol, LED patterns
+cd web && npm test                                       # dataset checker, console protocol, LED patterns, page links
 cc -Imain test/recovery_policy_test.c -o /tmp/rpt && /tmp/rpt   # recovery policy, from the project folder
 ```
 
@@ -180,6 +188,8 @@ cc -Imain test/recovery_policy_test.c -o /tmp/rpt && /tmp/rpt   # recovery polic
 - `tools/build-release` builds the public firmware into `web/firmware/`. It ignores `main/thread_dataset.h` and
   refuses to publish if your credentials appear in the result. **Never share anything from `build/`: that
   firmware contains your network key.**
+- `tools/deploy-web` copies a fixed list of pages, so add any new page there and in `web/test/pages.test.js`.
+- Printable files go in `web/case/`. Its [README](web/case/README.md) says what to change when they're ready.
 - Host it over HTTPS. Browsers allow USB access only there and on localhost.
 
 ### Publishing it
@@ -223,7 +233,8 @@ delete `sdkconfig` (or run `idf.py fullclean`) and rebuild.
 Board pins, antenna, LED, heartbeat interval and thresholds are in `idf.py menuconfig` → **Thread Hopper**.
 
 After moving to another ESP-IDF version, delete `build/`, `sdkconfig` and `dependencies.lock` before building.
-Otherwise the lock file keeps using parts of the old version.
+Otherwise the local lock file keeps using parts of the old version. Component versions are pinned in
+`main/idf_component.yml`.
 
 After changing `sdkconfig.defaults` **or `main/Kconfig.projbuild`**, delete `sdkconfig` before building. A build
 does not always pick up new options on its own, and can silently keep stale settings.
@@ -341,7 +352,7 @@ retries fell to under 1%.
 | `main/remote.c` | Read-only network health service and name registration |
 | `tools/repeater-health` | Mac command that finds repeaters and shows their reports |
 | `tools/build-release`, `tools/package-release.py` | Build the public firmware and check it for private data |
-| `web/` | Homepage and web flasher |
+| `web/` | Homepage, cases page and web flasher |
 | `deploy/`, `tools/deploy-web`, `tools/check-public.py` | Publish the website, after checking it for private data |
 | `main/Kconfig.projbuild` | Configurable pins and thresholds |
 
