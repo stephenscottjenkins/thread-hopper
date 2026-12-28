@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The cases: Thread Hopper</title>
+<meta name="description" content="Two 3D-printable cases for the Thread Hopper repeater, one for a wall outlet and one for a lamp socket, with exploded views and a linked parts list for each.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/cases.css">
+</head>
+<body>
+<header class="bar wrap">
+  <a class="brand" href="./"><span class="dot"></span>Thread Hopper</a>
+  <nav><a href="#bulb">Bulb version</a><a href="#wall">Wall version</a><a href="#print">Printing</a><a href="flash.html">Flash a board</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap cases-hero">
+    <div>
+      <h1>One repeater, two ways to plug it in.</h1>
+      <p class="lede">Both cases hold the same board, charger and antenna. They clip together with no screws and no glue. Pick the one that suits the spot.</p>
+    </div>
+    <div class="picks">
+      <a class="pick" href="#bulb"><img src="img/case-bulb.webp" width="637" height="640" alt=""><strong>Bulb version</strong><span>Goes in a lamp socket</span></a>
+      <a class="pick" href="#wall"><img src="img/case-wall.webp" width="450" height="640" alt=""><strong>Wall version</strong><span>Sits against a wall outlet</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="bulb" class="wrap block">
+  <h2>The bulb version</h2>
+  <p class="lede">Long and slim. Everything sits in a line behind the charger, and an adapter screws the whole thing into a lamp.</p>
+  <ul class="facts"><li><strong>30.6 × 31.2 × 70 mm</strong> case</li><li><strong>2</strong> printed pieces</li><li><strong>6</strong> parts to buy</li></ul>
+  <figure class="exploded"><img src="img/case-bulb-exploded.webp" width="1500" height="1280" alt="Exploded view of the bulb version. In a line from left to right: lamp socket adapter, charger, straight USB adapter, XIAO board, antenna cable and antenna. The lid is above them and the base below."></figure>
+      <table class="bom">
+        <caption>Parts for the bulb version</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">What to look for</th><th scope="col">Get it</th></tr></thead>
+        <tbody>
+          <tr><td class="n"><span>1</span></td><th scope="row">Lid</th><td>Clips on with four snaps. The status light shines through a small tube.</td><td class="get"><span class="tag">Print it</span></td></tr>
+          <tr><td class="n"><span>2</span></td><th scope="row">Base</th><td>Holds everything, with slots to let heat out.</td><td class="get"><span class="tag">Print it</span></td></tr>
+          <tr><td class="n"><span>3</span></td><th scope="row">Apple 5W USB power adapter</th><td>The small US cube with a USB-A port, model A1385. The case is shaped around it, so other chargers won’t fit.</td><td class="get"><a href="https://www.amazon.com/dp/B0097BEFWC">Amazon<span class="sr">: Apple 5W USB power adapter</span></a></td></tr>
+          <tr><td class="n"><span>4</span></td><th scope="row">Straight USB adapter</th><td>USB-A to USB-C, plug to plug, in one short solid piece. It replaces the cable.</td><td class="get"><a href="https://www.amazon.com/dp/B08P57T56M">Amazon<span class="sr">: Straight USB adapter</span></a></td></tr>
+          <tr><td class="n"><span>5</span></td><th scope="row">Seeed Studio XIAO <span class="nb">ESP32-C6</span></th><td>The brain and the radio. Any version of this board without pins soldered on.</td><td class="get"><a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html">Seeed Studio<span class="sr">: XIAO ESP32-C6</span></a></td></tr>
+          <tr><td class="n"><span>6</span></td><th scope="row">Antenna cable</th><td>SMA female to U.FL (MHF1), RG178, 12 inches (30 cm). Sold as a pack of five.</td><td class="get"><a href="https://www.amazon.com/dp/B098QH631G">Amazon<span class="sr">: Antenna cable</span></a></td></tr>
+          <tr><td class="n"><span>7</span></td><th scope="row">Antenna</th><td>2.4 GHz, SMA male <strong>with a center pin</strong>. Sold as a pair.</td><td class="get"><a href="https://www.amazon.com/dp/B09J8Q6TRN">Amazon<span class="sr">: Antenna</span></a></td></tr>
+          <tr><td class="n"><span>8</span></td><th scope="row">Lamp socket adapter</th><td>Screws into an E26 socket and gives you an outlet. This one is UL listed with two slots, which is all the charger needs. We drew a three-prong one.</td><td class="get"><a href="https://grandbrass.com/leviton-lampholder-to-outlet-adaptor/">Grand Brass<span class="sr">: Lamp socket adapter</span></a></td></tr>
+        </tbody>
+      </table>
+  <div class="build">
+    <h3>Put it together</h3>
+    <ol>
+      <li>Flash the board first. It’s harder to reach later.</li>
+      <li>Plug the USB adapter into the charger, and the board onto the adapter.</li>
+      <li>Press the antenna cable’s small plug onto the board, and set its threaded end in the notch at the back of the base.</li>
+      <li>Press the charger into the base until its face is flush with the front.</li>
+      <li>Coil the spare cable loosely above the board. Don’t bend it tighter than a 20 mm (¾ inch) circle.</li>
+      <li>Clip on the lid, then screw on the antenna.</li>
+      <li>Plug it into the lamp socket adapter. With the lamp switched off and unplugged, screw it in.</li>
+    </ol>
+    <p class="note"><strong>Pick the lamp with care.</strong> Leave its switch on, or the repeater loses power. Don’t use a dimmer, a damp spot or a fully enclosed fixture, and keep it away from hot bulbs.</p>
+  </div>
+</section>
+
+<section id="wall" class="wall">
+  <div class="wrap block">
+    <h2>The wall version</h2>
+    <p class="lede">Short and upright. A right-angle adapter stands the board flat against the charger, so it hugs the wall. The antenna points up and the light faces you.</p>
+    <ul class="facts"><li><strong>30.6 × 36.8 × 58.9 mm</strong> case</li><li><strong>2</strong> printed pieces</li><li><strong>5</strong> parts to buy</li></ul>
+    <figure class="exploded"><img src="img/case-wall-exploded.webp" width="1500" height="1158" alt="Exploded view of the wall version. From left to right: the shell with the antenna cable above it, the XIAO board above the right-angle USB adapter, the charger, and the back cover."></figure>
+      <table class="bom">
+        <caption>Parts for the wall version</caption>
+        <thead><tr><th scope="col">No.</th><th scope="col">Part</th><th scope="col">What to look for</th><th scope="col">Get it</th></tr></thead>
+        <tbody>
+          <tr><td class="n"><span>1</span></td><th scope="row">Shell</th><td>Holds everything. Air comes in at the bottom and leaves near the top.</td><td class="get"><span class="tag">Print it</span></td></tr>
+          <tr><td class="n"><span>2</span></td><th scope="row">Back cover</th><td>Clips in above the charger, on the side facing the wall.</td><td class="get"><span class="tag">Print it</span></td></tr>
+          <tr><td class="n"><span>3</span></td><th scope="row">Apple 5W USB power adapter</th><td>The small US cube with a USB-A port, model A1385. The case is shaped around it, so other chargers won’t fit.</td><td class="get"><a href="https://www.amazon.com/dp/B0097BEFWC">Amazon<span class="sr">: Apple 5W USB power adapter</span></a></td></tr>
+          <tr><td class="n"><span>4</span></td><th scope="row">Right-angle USB adapter</th><td>USB-A to USB-C, plug to plug, bent 90 degrees. This pack has two bends, so use one shaped like the drawing.</td><td class="get"><a href="https://www.amazon.com/dp/B0C5LYYP9V">Amazon<span class="sr">: Right-angle USB adapter</span></a></td></tr>
+          <tr><td class="n"><span>5</span></td><th scope="row">Seeed Studio XIAO <span class="nb">ESP32-C6</span></th><td>The brain and the radio. Any version of this board without pins soldered on.</td><td class="get"><a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html">Seeed Studio<span class="sr">: XIAO ESP32-C6</span></a></td></tr>
+          <tr><td class="n"><span>6</span></td><th scope="row">Antenna cable</th><td>SMA female to U.FL (MHF1), RG178, 12 inches (30 cm). Sold as a pack of five.</td><td class="get"><a href="https://www.amazon.com/dp/B098QH631G">Amazon<span class="sr">: Antenna cable</span></a></td></tr>
+          <tr><td class="n"><span>7</span></td><th scope="row">Antenna</th><td>2.4 GHz, SMA male <strong>with a center pin</strong>. Sold as a pair. It screws on top, so it isn’t in the drawing.</td><td class="get"><a href="https://www.amazon.com/dp/B09J8Q6TRN">Amazon<span class="sr">: Antenna</span></a></td></tr>
+        </tbody>
+      </table>
+    <div class="build">
+      <h3>Put it together</h3>
+      <ol>
+        <li>Flash the board first. It’s harder to reach later.</li>
+        <li>Plug the right-angle adapter into the charger, and the board onto the adapter.</li>
+        <li>Press the antenna cable’s small plug onto the board. Point the cable up and over the top of the board.</li>
+        <li>Slide the stack into the shell from the back.</li>
+        <li>Push the cable’s threaded end up through the hole in the top, and put its nut on outside.</li>
+        <li>Coil the spare cable above the charger. Don’t bend it tighter than a 20 mm (¾ inch) circle.</li>
+        <li>Clip in the back cover, then screw on the antenna.</li>
+      </ol>
+      <p class="note"><strong>Need the antenna to point down?</strong> Turn the whole thing over in the outlet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap block two">
+    <div>
+      <h2>Before you order</h2>
+      <ul>
+        <li><strong>SMA, not RP-SMA.</strong> Look for a pin in the middle of the antenna’s connector. RP-SMA looks the same and screws on, but may not connect.</li>
+        <li><strong>A real Apple charger.</strong> It plugs into mains power, so skip the copies. Many homes have one in a drawer.</li>
+        <li><strong>A USB-C data cable.</strong> You’ll need one to flash the board, but it doesn’t go in the case.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>About the links</h2>
+      <p>They’re plain links, and we earn nothing from them. Listings change, so check that the details match the list. The USB and lamp adapters are close matches, not the exact ones we designed around, so compare their shape with the drawing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="print" class="case">
+  <div class="wrap block two">
+    <div>
+      <h2>Printing</h2>
+      <p>The designs are finished, but we haven’t printed one yet. The files will be here once they’ve passed a test print, so hold off on ordering just for the case.</p>
+      <p><span class="soon">STL coming soon</span></p>
+    </div>
+    <div>
+      <h3>When it’s time</h3>
+      <ul class="plain">
+        <li>Use PETG. It handles warmth better than PLA, and the clips are less likely to snap.</li>
+        <li>Print the bulb version’s base with its opening up, and its lid upside down.</li>
+        <li>Print the wall version’s shell with its open side up.</li>
+      </ul>
+      <p class="note">The case is optional. A bare board on a USB cable works too: see <a href="./#parts">the short parts list</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>A hobby project. Not affiliated with Apple, Seeed Studio, Espressif, the Thread Group or any shop linked here.</p>
+</footer>
+</body>
+</html>

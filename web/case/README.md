@@ -1,7 +1,8 @@
-# Case
+# Case files
 
-The printable case goes here (`thread-hopper-case.stl`). It should hold the XIAO ESP32-C6, a small
-USB charging cube, the antenna and the antenna cable.
+The printable files go here: `thread-hopper-bulb-*.stl` and `thread-hopper-wall-*.stl`. `tools/deploy-web`
+publishes every `.stl` in this folder. The CAD source is in `~/Projects/threadhopper` (SolidCraft), not in this repo.
 
-When the file is ready, add it to this folder and replace the "STL coming soon" label in `../index.html`
-with `<a class="button" href="case/thread-hopper-case.stl" download>Download the STL</a>`.
+When the files have passed a test print, add them and replace the "STL coming soon" label in `../cases.html`
+with download links, such as `<a class="button" href="case/thread-hopper-wall-shell.stl" download>`. Then update
+the "coming after a test print" text in `../index.html` (the two-drawing feature near the top) and the "haven't printed one yet" text in `../cases.html`.

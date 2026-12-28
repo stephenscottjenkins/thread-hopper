@@ -14,7 +14,7 @@
 <body>
 <header class="bar wrap">
   <a class="brand" href="./"><span class="dot"></span>Thread Hopper</a>
-  <nav><a href="#thread">What’s Thread?</a><a href="#how">How it works</a><a href="#case">The case</a><a href="#source">Open source</a></nav>
+  <nav><a href="#case">The cases</a><a href="#thread">What’s Thread?</a><a href="#how">How it works</a><a href="#source">Open source</a></nav>
 </header>
 
 <main>
@@ -26,21 +26,34 @@
       <p class="actions"><a class="button" href="flash.html">Flash a board</a><a class="quiet" href="#parts">See what you need</a></p>
     </div>
     <figure class="house" data-on="true">
-      <svg viewBox="0 0 600 540" role="img" aria-label="A two-storey house. An Apple TV downstairs reaches a repeater on the upstairs ceiling, which reaches three gadgets.">
+      <svg viewBox="0 0 600 540" role="img" aria-label="A two-storey house. An Apple TV downstairs reaches a small repeater plugged into an upstairs wall outlet, which reaches three gadgets.">
         <path class="walls" d="M60 218 300 40l240 178v292H60z"/>
         <path class="line" d="M60 362h480"/>
-        <path class="link main" d="M188 426C250 372 222 262 298 170"/>
-        <path class="link far" d="M318 168 150 282"/><path class="link far" d="M322 176 316 292"/><path class="link far" d="M330 166 456 272"/>
+        <path class="link main" d="M176 426C214 372 206 176 292 122"/>
+        <path class="link far" d="M288 112C230 116 172 190 146 270"/><path class="link far" d="M312 114 372 172"/><path class="link far" d="M312 106C384 100 470 170 458 262"/>
         <g class="hub"><rect x="104" y="432" width="92" height="40" rx="12"/><circle cx="178" cy="452" r="3.5"/></g>
         <path class="line" d="M84 474h132M100 474v36M200 474v36"/>
         <text x="228" y="460">Apple TV</text>
         <g class="gadget"><circle cx="138" cy="300" r="25"/><circle class="inner" cx="138" cy="300" r="10"/></g>
-        <g class="gadget"><rect x="291" y="294" width="50" height="50" rx="14"/><path class="inner" d="M303 326a13 13 0 0 1 26 0z"/></g>
+        <g class="gadget"><rect x="368" y="170" width="50" height="50" rx="14"/><path class="inner" d="M380 202a13 13 0 0 1 26 0z"/></g>
         <g class="gadget"><rect x="444" y="272" width="22" height="58" rx="7"/><rect x="470" y="282" width="11" height="38" rx="5"/></g>
-        <g class="repeater"><path class="line" d="M344 118V82"/><rect x="262" y="118" width="96" height="48" rx="10"/><rect class="usb" x="252" y="131" width="16" height="22" rx="4"/><circle id="hero-led" class="led" cx="332" cy="142" r="11"/></g>
+        <g class="outlet"><rect x="262" y="226" width="76" height="116" rx="12"/><path d="M290 254v16M310 254v16M290 304v16M310 304v16"/></g>
+        <g class="repeater"><path class="antenna" d="M300 186V112"/><rect x="291" y="176" width="18" height="16" rx="3"/><rect x="276" y="190" width="48" height="92" rx="9"/><circle id="hero-led" class="led" cx="300" cy="236" r="11"/></g>
       </svg>
       <figcaption><button type="button" id="plug" class="chip">Unplug the repeater</button><span id="plug-note" role="status">Three gadgets connected, so the light blinks three times.</span></figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="case" class="case">
+  <div class="wrap block">
+    <h2>A board, a charger and an antenna, clipped into one small case.</h2>
+    <p class="lede">There are two versions. One plugs into a wall outlet, and the other screws into a lamp.</p>
+    <div class="explode">
+      <a href="cases.html#wall"><img src="img/case-wall-parts.webp" width="1000" height="741" alt="The wall version taken apart: an upright shell, antenna cable, board, right-angle USB adapter, charger and back cover."><strong>Wall version</strong></a>
+      <a href="cases.html#bulb"><img src="img/case-bulb-parts.webp" width="1000" height="842" alt="The bulb version taken apart: a lamp socket adapter, charger, USB adapter, board, antenna cable and antenna in a line, between a lid and a base."><strong>Bulb version</strong></a>
+    </div>
+    <p class="actions"><a class="button" href="cases.html">Click for full details and BOM.</a><span>STL files coming after a test print</span></p>
   </div>
 </section>
 
@@ -110,27 +123,14 @@
     <li><strong>USB power block</strong>, safety-certified (UL, ETL or your country’s mark)</li>
   </ul>
   <p class="note">Check that the antenna and cable both say SMA, not RP-SMA. The two screw together but may not connect. Skip antennas made for GPS, LoRa or 4G: they’re tuned for other frequencies.</p>
+  <p class="note">Want it in a case? Each version swaps the USB cable for a small adapter. The <a href="cases.html">cases page</a> links every part.</p>
+  <p class="note">The case is optional. So is the antenna, though in our test it picked up a signal at least ten times stronger than the one built into the board.</p>
   <ol class="steps">
     <li><h3>Get your network’s details</h3><p>One string of text from your own Thread network. We show you where to find it. It goes straight to your board and is never uploaded.</p></li>
     <li><h3>Flash the board</h3><p>Plug it into a Mac, Windows or Linux computer, open this site in Chrome or Edge, and click once.</p></li>
     <li><h3>Put it halfway</h3><p>Between the Apple TV and the gadgets that struggle, and away from metal. The light tells you if the spot is good.</p></li>
   </ol>
   <p><a class="button" href="flash.html">Flash a board</a></p>
-</section>
-
-<section id="case" class="case">
-  <div class="wrap block two">
-    <div>
-      <h2>The case</h2>
-      <p>A 3D-printable case that holds everything, so it plugs into the wall as one piece. We’re still designing it. The STL file will be here when it’s ready.</p>
-      <p><span class="soon">STL coming soon</span></p>
-    </div>
-    <div>
-      <h3>What goes inside</h3>
-      <p>The board, the antenna and its cable, and a small USB power block. They’re all on the <a href="#parts">parts list</a>.</p>
-      <p class="note">The case is optional. So is the antenna, though in our test it picked up a signal at least ten times stronger than the one built into the board.</p>
-    </div>
-  </div>
 </section>
 
 <section id="source" class="source">
