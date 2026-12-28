@@ -17,7 +17,7 @@ fi
 
 STAGE=$(mktemp -d); trap 'rm -rf "$STAGE"' EXIT
 # Only these are public. Tests, notes and package.json stay home.
-cp web/index.html web/flash.html web/cases.html web/icon.svg "$STAGE/"
+cp web/index.html web/flash.html web/cases.html web/dataset.html web/icon.svg "$STAGE/"
 cp -R web/css web/img web/js web/fonts web/vendor web/firmware "$STAGE/"
 mkdir "$STAGE/case"; find web/case -name '*.stl' -exec cp {} "$STAGE/case/" \;
 find "$STAGE" -name '.DS_Store' -delete

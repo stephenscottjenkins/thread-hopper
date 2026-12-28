@@ -39,9 +39,9 @@
         <button type="button" class="chip" data-source="apple" aria-pressed="false">Just an Apple TV or HomePod</button>
       </div>
       <div class="guide" id="g-ha">
-        <p>You’ll need the Home Assistant app on an iPhone that uses the same Apple Home.</p>
+        <p>You’ll need Home Assistant running on your network, and its app on an iPhone that uses the same Apple Home. New to it? <a href="dataset.html" target="_blank">Follow the full guide</a>.</p>
         <ol>
-          <li>In the iPhone app, open <b>Settings</b>, then <b>Devices &amp; services</b>, then <b>Thread</b>.</li>
+          <li>In the iPhone app, open <b>Settings</b>, then <b>Connectivity</b>, then <b>Thread</b>.</li>
           <li>Choose <b>Send credentials to Home Assistant</b> and allow it. Some versions word this differently.</li>
           <li>Find your Apple network, usually named <b>MyHome</b> and some digits, and tap its <b>ⓘ</b> icon.</li>
           <li>Copy everything after <b>Active dataset TLVs</b>.</li>
@@ -54,8 +54,8 @@
         <p>Copy the long line it prints.</p>
       </div>
       <div class="guide" id="g-apple" hidden>
-        <p>Apple doesn’t show this string on any screen we’ve found. A small Mac app that fetches it in one click is planned.</p>
-        <p>Until then, you need Home Assistant and its iPhone app, which can ask Apple for it.</p>
+        <p>Apple doesn’t show this string on any screen we’ve found. You’ll need to install Home Assistant just long enough to fetch it, then delete it.</p>
+        <p><a href="dataset.html" target="_blank">Follow the full guide</a></p>
       </div>
       <label for="dataset">Paste it here</label>
       <textarea id="dataset" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="0e08…" aria-describedby="result private"></textarea>

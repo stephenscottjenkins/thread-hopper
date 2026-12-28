@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Get your Thread dataset: Thread Hopper</title>
+<meta name="description" content="How to get your Apple Home Thread network's active dataset, using Home Assistant for a few minutes and then deleting it.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/flash.css">
+<link rel="stylesheet" href="css/dataset.css">
+</head>
+<body>
+<header class="top"><div class="bar wrap"><a class="brand" href="./"><span class="dot"></span>Thread Hopper</a><a class="quiet" href="flash.html">Flash a board</a></div></header>
+<main class="wrap narrow guidepage">
+  <h1>Get your Thread dataset</h1>
+  <p>Your <strong>active dataset</strong> is one long string of numbers and letters that lets the repeater join your Thread network. Apple doesn’t show it anywhere we’ve found, so this is the most fiddly part of the whole project. You only do it once.</p>
+
+  <div class="guide must">
+    <h2>You’ll need to install Home Assistant, but only for this</h2>
+    <ul>
+      <li>Home Assistant is free. Its iPhone app can ask Apple for your dataset.</li>
+      <li><strong>Delete it as soon as you’ve copied the string.</strong> Thread Hopper keeps working without it.</li>
+      <li>With Apple Home, Thread Hopper <strong>never needs Home Assistant running</strong>.</li>
+      <li>If you already use Home Assistant, it works there too. <a href="#already">Skip to your steps</a>.</li>
+    </ul>
+  </div>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>An iPhone that’s in your Apple Home, on your home Wi-Fi</li>
+    <li>A computer on the same network: a Mac with Apple silicon (macOS 14.5 or newer) or a Windows PC, with about 4 GB of memory to spare</li>
+    <li>Your Apple TV or HomePod, switched on</li>
+    <li>Some patience. The first start can take 20 minutes or more.</li>
+  </ul>
+
+  <h2>1. Install Home Assistant</h2>
+  <p>It runs in a “virtual machine”: a pretend computer in a window, which you can throw away afterwards. Home Assistant’s own guides have every click.</p>
+  <h3>On a Mac</h3>
+  <ol>
+    <li>Follow the <a href="https://www.home-assistant.io/installation/macos/">Mac install guide</a>. Its installer sets everything up using a free app called UTM.</li>
+    <li>Keep the network setting on <b>Bridged</b>. With “Shared Network”, your iPhone can’t reach it. If it gets no address over Wi-Fi, plug the Mac into your router with a cable.</li>
+  </ol>
+  <h3>On Windows</h3>
+  <ol>
+    <li>Follow the <a href="https://www.home-assistant.io/installation/windows/">Windows install guide</a>, for example with the free VirtualBox.</li>
+    <li>Set the network to <b>Bridged Adapter</b>, so your iPhone can reach it.</li>
+  </ol>
+
+  <h2>2. Set it up</h2>
+  <ol>
+    <li>On the computer, open <b>http://homeassistant.local:8123</b>. If nothing loads, use the address the installer or virtual machine shows.</li>
+    <li>Choose <b>Create my smart home</b> and make an account. Keep sharing turned off, and skip anything else you don’t care about.</li>
+    <li>On the iPhone, install the <b>Home Assistant</b> app, choose <b>Connect to my Home Assistant server</b> and sign in with that account.</li>
+  </ol>
+
+  <h2>3. Send your network across</h2>
+  <ol>
+    <li><strong>In the iPhone app</strong>, open <b>Settings</b>, then <b>Connectivity</b>, then <b>Thread</b>. If Thread isn’t listed, add it first under <b>Settings → Devices &amp; services → Add integration</b>.</li>
+    <li>At the bottom, choose <b>Send credentials to Home Assistant</b> and allow it when your iPhone asks.</li>
+    <li>Refresh the page. Your Apple network is usually named <b>MyHome</b> and some digits.</li>
+  </ol>
+
+  <h2>4. Copy the string</h2>
+  <ol>
+    <li>Back <strong>on the computer</strong>, open the same <b>Settings → Connectivity → Thread</b> page.</li>
+    <li>Find your Apple network and click its <b>ⓘ</b> icon.</li>
+    <li>Select everything after <b>Active dataset TLVs</b> and copy it. It usually starts with <b>0e08</b>.</li>
+    <li>Paste it into the <a href="flash.html" target="_blank">flasher</a> and flash your board.</li>
+  </ol>
+  <p class="banner warn">That string holds your network’s key. Don’t post it, email it or save it in a shared note.</p>
+
+  <h2>5. Delete Home Assistant</h2>
+  <p>Once the board has joined your network:</p>
+  <ol>
+    <li>Shut down the virtual machine, then delete it in UTM or VirtualBox, including its files.</li>
+    <li>On a Mac, move <b>Home Assistant Installer</b> to the Trash. Remove UTM too if you don’t use it for anything else.</li>
+    <li>Delete the Home Assistant app from your iPhone.</li>
+  </ol>
+  <p>Your Apple Home and the repeater carry on as before. If you ever set your Thread network up from scratch again, the string changes and you’d repeat these steps.</p>
+
+  <h2>If something goes wrong</h2>
+  <details><summary>The iPhone app can’t find or reach Home Assistant</summary><p>Check the virtual machine’s network is bridged, not shared, and that the phone is on the same Wi-Fi. Type the address in by hand if the app doesn’t find it.</p></details>
+  <details><summary>Your Apple network doesn’t show up</summary><p>Make sure the iPhone is at home and in the same Apple Home, then try sending again. Some networks don’t transfer; there’s an <a href="https://github.com/home-assistant/iOS/issues/3840">open report about it</a>.</p></details>
+  <details><summary>The screens don’t match these steps</summary><p>Home Assistant changes its menus often. These steps were checked against its guides in December 2026. <a href="https://github.com/stephenscottjenkins/thread-hopper/issues">Tell us what you see</a>, but never include your dataset.</p></details>
+
+  <h2 id="already">Already use Home Assistant?</h2>
+  <p>Thread Hopper works in a Home Assistant setup too, and there’s nothing extra to install. Open <b>Settings → Connectivity → Thread</b>, choose the network your devices use, click its <b>ⓘ</b> icon and copy <b>Active dataset TLVs</b>. That can be an Apple network or one run by Home Assistant’s own border router.</p>
+
+  <p class="actions"><a class="button" href="flash.html">Flash a board</a></p>
+</main>
+</body>
+</html>

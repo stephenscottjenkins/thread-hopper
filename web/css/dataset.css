@@ -1,0 +1,10 @@
+.guidepage { display: grid; gap: 1rem; }
+.guidepage h1 { margin-bottom: .6rem; }
+.guidepage h2 { font-size: clamp(1.2rem, 2.6vw, 1.6rem); margin-top: 1.6rem; }
+.guidepage .must h2 { margin-top: 0; }
+.guidepage :is(ol, ul) { padding-left: 1.3rem; display: grid; gap: .45rem; }
+.guidepage .must { border: 3px solid var(--ink); background: #fff; }
+.guidepage .banner { margin: 0; }
+.guidepage b { overflow-wrap: anywhere; }
+.guidepage h2[id] { scroll-margin-top: 1rem; }
+.guidepage .actions { margin-top: 1.4rem; }
