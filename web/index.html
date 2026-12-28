@@ -112,7 +112,20 @@
 
 <section class="lights">
   <div class="wrap block light-grid">
-    <div class="lamp"><span id="lamp" class="bulb"></span></div>
+    <svg id="lamp" class="board" viewBox="350 110 2000 1260" role="img" aria-label="The XIAO ESP32-C6 board, with a magnified circle showing its yellow light beside the USB socket.">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd21f"/><stop offset=".3" stop-color="#ffd21f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd21f" stop-opacity="0"/></radialGradient>
+        <clipPath id="zoom"><circle cx="1900" cy="560" r="420"/></clipPath>
+      </defs>
+      <image href="img/board.png" width="1600" height="1600" transform="rotate(180 800 800)"/>
+      <circle class="glow" cx="1088" cy="546" r="120" fill="url(#glow)"/><rect class="chipled" x="1068" y="511" width="40" height="70" rx="8"/>
+      <circle class="zoom-back" cx="1900" cy="560" r="420"/>
+      <g clip-path="url(#zoom)"><g transform="translate(1900 560) scale(2.8) translate(-1088 -546)">
+        <image href="img/board.png" width="1600" height="1600" transform="rotate(180 800 800)"/>
+        <circle class="glow" cx="1088" cy="546" r="120" fill="url(#glow)"/><rect class="chipled" x="1068" y="511" width="40" height="70" rx="8"/>
+      </g></g>
+      <g class="callout"><circle cx="1088" cy="546" r="150"/><circle cx="1900" cy="560" r="420"/><path d="M1036 687L1754 954"/><path d="M1041 404L1767 162"/></g>
+    </svg>
     <div>
       <h2>One light tells you everything.</h2>
       <p id="lamp-text" class="lede" role="status"></p>
