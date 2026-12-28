@@ -9,7 +9,7 @@ const show = (on) => {
   house.dataset.on = on;
   hero.set(on ? 'ok' : 'off', 3);
   $('plug').textContent = on ? 'Unplug the repeater' : 'Plug it back in';
-  $('plug-note').textContent = on ? 'Three gadgets connected, so the light blinks three times.' : 'Upstairs is out of reach. Nothing responds.';
+  $('plug-note').textContent = on ? 'Three gadgets upstairs use the repeater, so its light blinks three times.' : 'Upstairs is out of reach. The lock downstairs still works.';
 };
 $('plug').addEventListener('click', () => show(house.dataset.on !== 'true'));
 show(true);

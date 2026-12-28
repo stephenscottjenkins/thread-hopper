@@ -26,21 +26,23 @@
       <p class="actions"><a class="button" href="flash.html">Flash a board</a><a class="quiet" href="#parts">See what you need</a></p>
     </div>
     <figure class="house" data-on="true">
-      <svg viewBox="0 0 600 540" role="img" aria-label="A two-storey house. An Apple TV downstairs reaches a small repeater plugged into an upstairs wall outlet, which reaches three gadgets.">
+      <svg viewBox="0 0 600 540" role="img" aria-label="A two-storey house. An Apple TV downstairs reaches a small repeater plugged into an upstairs wall outlet, which reaches three gadgets. A lock downstairs reaches the Apple TV directly.">
         <path class="walls" d="M60 218 300 40l240 178v292H60z"/>
         <path class="line" d="M60 362h480"/>
         <path class="link main" d="M176 426C214 372 206 176 292 122"/>
         <path class="link far" d="M288 112C230 116 172 190 146 270"/><path class="link far" d="M312 114 372 172"/><path class="link far" d="M312 106C384 100 470 170 458 262"/>
+        <path class="link direct" d="M182 426C250 372 360 370 424 414"/>
         <g class="hub"><rect x="104" y="432" width="92" height="40" rx="12"/><circle cx="178" cy="452" r="3.5"/></g>
         <path class="line" d="M84 474h132M100 474v36M200 474v36"/>
         <text x="228" y="460">Apple TV</text>
         <g class="gadget"><circle cx="138" cy="300" r="25"/><circle class="inner" cx="138" cy="300" r="10"/></g>
         <g class="gadget"><rect x="368" y="170" width="50" height="50" rx="14"/><path class="inner" d="M380 202a13 13 0 0 1 26 0z"/></g>
         <g class="gadget"><rect x="444" y="272" width="22" height="58" rx="7"/><rect x="470" y="282" width="11" height="38" rx="5"/></g>
+        <g class="gadget near"><path d="M436 414v-10a14 14 0 0 1 28 0v10h-7v-10a7 7 0 0 0-14 0v10z"/><rect x="428" y="410" width="44" height="36" rx="9"/><circle class="inner" cx="450" cy="428" r="6"/></g>
         <g class="outlet"><rect x="262" y="226" width="76" height="116" rx="12"/><path d="M290 254v16M310 254v16M290 304v16M310 304v16"/></g>
         <g class="repeater"><path class="antenna" d="M300 186V112"/><rect x="291" y="176" width="18" height="16" rx="3"/><rect x="276" y="190" width="48" height="92" rx="9"/><circle id="hero-led" class="led" cx="300" cy="236" r="11"/></g>
       </svg>
-      <figcaption><button type="button" id="plug" class="chip">Unplug the repeater</button><span id="plug-note" role="status">Three gadgets connected, so the light blinks three times.</span></figcaption>
+      <figcaption><button type="button" id="plug" class="chip">Unplug the repeater</button><span id="plug-note" role="status">Three gadgets upstairs use the repeater, so its light blinks three times.</span></figcaption>
     </figure>
   </div>
 </section>
